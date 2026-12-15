@@ -109,6 +109,8 @@ td b { font-size: 20px; }
 .trust li p { color: #d3e3eb; margin-top: 4px; }
 .more { display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 0 24px; border-radius: 24px; background: #fff; color: #14222c; font-weight: 700; text-decoration: none; }
 .more:hover { background: #dcebf2; }
+.ask { margin-top: 18px; background: var(--deep); color: #fff; }
+.ask:hover { background: #2f6686; }
 
 footer { padding: 32px max(5vw, 16px) 40px; font-size: 14px; }
 footer .in { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; }
