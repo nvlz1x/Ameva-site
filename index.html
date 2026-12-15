@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ameva - 雨に降られない出発時刻がわかるアプリ</title>
+<meta name="description" content="目的地までの道のりを、通る時刻の雨予報と照らし合わせる iPhone アプリ。どこで何時に降られるか、何分後に出れば濡れないかがわかります。">
+<meta property="og:title" content="Ameva">
+<meta property="og:description" content="どこで何時に降られるか、何分後に出れば濡れないかがわかる iPhone アプリ。">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="name" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 34a26 26 0 0 1 52 0q-6.500-6-13 0-6.500-6-13 0-6.500-6-13 0-6.500-6-13 0Z" fill="#ff5a4a"/><path d="M32 6v42a6 6 0 0 1-12 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>Ameva</a>
+      <nav aria-label="メニュー"><a href="#app">できること</a><a href="privacy/">プライバシー</a></nav>
+    </div>
+    <div class="lead">
+      <h1>雨に降られない出発時刻がわかる</h1>
+      <p>Ameva は、目的地までの道のりを、そこを通る時刻の雨予報と照らし合わせる iPhone アプリです。どこで何時に降られるか、何分後に出れば濡れないかを教えます。</p>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="家から駅へ歩く人と、道の上を通りすぎる雨雲の絵">
+    <defs>
+      <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#3f7c74"/><stop offset="1" stop-color="#2b5f62"/></linearGradient>
+      <linearGradient id="cl" x2="0" y2="1"><stop stop-color="#e6eff3"/><stop offset="1" stop-color="#8fabb9"/></linearGradient>
+    </defs>
+    <circle id="sun" cx="600" cy="186" r="36" fill="#ffe9b0" opacity="0"/>
+    <path d="M-900 290Q-600 190-320 270T180 250T560 236T980 262T1800 240V420H-900Z" fill="#83b0bf"/>
+    <path d="M-900 330Q-500 250-100 310T420 284T900 300T1800 280V420H-900Z" fill="#5d949c"/>
+    <path id="ground" fill="url(#hill)"/>
+    <path id="road" fill="none" stroke="#f3f7f8" stroke-width="13" stroke-linecap="round"/>
+    <path id="wet" fill="none" stroke="#64d2ff" stroke-width="13" stroke-linecap="round"/>
+    <g id="home"><path d="M-34 0V-40H34V0Z" fill="#f6efe6"/><path d="M8 0V-40H34V0Z" fill="#d8cfc6"/><path d="M-44-38L0-74L44-38Z" fill="#c9503f"/><path d="M0-74L44-38H14Z" fill="#a53e31"/><path d="M-18 0V-24H-2V0Z" fill="#5a4a44"/><path d="M12-28H26V-14H12Z" fill="#ffe9b0"/></g>
+    <g id="station"><path d="M-52 0V-52H52V0Z" fill="#eef4f6"/><path d="M20 0V-52H52V0Z" fill="#c8d7de"/><path d="M-60-52H60V-62H-60Z" fill="#23516d"/><path d="M-40-40H8V-22H-40Z" fill="#23516d"/><text x="-16" y="-26" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">駅</text><path d="M-38 0V-16H-22V0ZM-14 0V-16H2V0Z" fill="#7f9aa7"/></g>
+    <g id="walker">
+      <g id="brolly"><path d="M3-30V-78" stroke="#fff" stroke-width="3"/><path d="M-33-70a36 34 0 0 1 72 0q-9-7-18 0-9-7-18 0-9-7-18 0-9-7-18 0Z" fill="#ff5a4a"/><path d="M3-104a36 34 0 0 1 36 34q-9-7-18 0Q20-92 3-104Z" fill="#d8402f"/></g>
+      <circle cx="-5" cy="-50" r="8.500" fill="#ffd9bd"/><path d="M-13.500-51a8.500 8.500 0 0 1 17-1q-9 1-17 1Z" fill="#2a2d30"/>
+      <path d="M-13-24Q-14-40-5-40T4-24Z" fill="#ffd84a"/><path d="M-3-34L4-29" stroke="#e0b426" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-7-25L-13-3M-3-25L5-3" stroke="#1c2f3a" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="cloud">
+      <path id="drops" stroke="#d9f4ff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      <g transform="scale(1 .58)"><path d="M-150 150Q-190 150-188 116T-140 84Q-132 34-78 42Q-50-4 8 14T72 52Q120 30 142 72Q192 76 188 116T146 150Z" fill="url(#cl)"/>
+      <path d="M-150 150Q-190 150-188 116Q-150 138-96 122T30 126T188 112Q188 150 146 150Z" fill="#6f91a3"/></g>
+    </g>
+  </svg>
+  <div class="pick">
+    <div class="in">
+      <p class="result" id="result" aria-live="polite">今すぐ出ると、雨の中を6分<small>出発して10分後に雨雲とぶつかります</small></p>
+      <fieldset id="opts"><legend>出発を遅らせてみる（例：駅まで徒歩30分）</legend></fieldset>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="app">
+  <div class="in app">
+    <div>
+      <h2>道の上の、その時刻の雨を見る</h2>
+      <div class="points">
+        <div><h3>降られる場所と時刻が地図に出る</h3><p>ルートの線を雨の強さで色分けし、降り始める地点に時刻と降水量を表示します。雨雲レーダーも重ねられます。</p></div>
+        <div><h3>出発から到着まで、時間を動かして確かめる</h3><p>タイムラインを左右に動かすと、その時刻にいる場所、降水量、降水確率がわかります。再生ボタンで通しても見られます。</p></div>
+        <div><h3>出発時刻ごとに濡れる時間を比べる</h3><p>2時間後までの出発時刻を並べ、雨の中にいる分数を出します。約2日先までの時刻を指定して調べることもできます。</p></div>
+        <div><h3>いつもの道はワンタップで</h3><p>通学や通勤の道を移動手段ごと「マイ・ルート」に登録しておけます。</p></div>
+      </div>
+    </div>
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="map">
+          <svg viewBox="0 0 312 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-10 250Q70 215 130 262T330 240V360H-10Z" fill="#2d4148"/><path d="M190-10Q170 90 250 130T330 190V-10Z" fill="#2b3c44"/>
+            <g fill="#64d2ff"><ellipse cx="176" cy="196" rx="92" ry="50" opacity=".16"/><ellipse cx="186" cy="200" rx="58" ry="31" opacity=".26"/></g>
+            <g fill="none" stroke-width="7" stroke-linecap="round"><path d="M52 290C70 250 92 252 112 232" stroke="#0a84ff"/><path d="M124 221C150 198 176 214 206 190" stroke="#64d2ff"/><path d="M218 180C240 164 244 158 258 146" stroke="#0a84ff"/></g>
+            <circle cx="52" cy="290" r="8" fill="#0a84ff" stroke="#fff" stroke-width="3"/>
+            <circle cx="261" cy="143" r="12" fill="#fff" stroke="#0a84ff" stroke-width="3"/><path d="M257 150V137L267 140.500L257 144" fill="#ff5a4a" stroke="#14222c" stroke-width="1.500"/>
+            <path d="M124 221V250" stroke="#1c1c1e" stroke-width="2"/><circle cx="124" cy="221" r="5" fill="#64d2ff" stroke="#fff" stroke-width="2"/>
+            <rect x="72" y="248" width="122" height="28" rx="14" fill="#1c1c1e"/><text x="133" y="267" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">14:22 <tspan fill="#64d2ff">2.4 mm/h</tspan></text>
+          </svg>
+          <div class="fields"><div><i></i>現在地</div><div><i></i>中央駅</div></div>
+        </div>
+        <div class="sheet">
+          <div class="row"><b>14:26</b><span>30分　2.2km</span></div>
+          <p class="dim">本降りの雨に注意してください</p>
+          <div class="bars" id="bars" aria-hidden="true"></div>
+          <div class="row"><span class="dim">14:12 出発</span><span style="color:#64d2ff;font-weight:700">3.0 mm/h</span></div>
+        </div>
+      </div></div>
+      <figcaption>画面はイメージです</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band modes">
+  <div class="in">
+    <h2>移動手段に合わせて、雨の見方を変える</h2>
+    <p class="sub">同じ雨でも、歩く人と車では困りかたが違います。速さと基準は移動手段ごとに初めから決めてあり、設定で変えられます。</p>
+    <table class="stack">
+      <thead><tr><th>移動手段</th><th>速さの初期値</th><th>雨対策をすすめる雨</th><th>強く注意する雨</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">徒歩</th><td data-l="速さの初期値"><span><b>4.5</b> km/h</span></td><td data-l="雨対策をすすめる雨"><span><b>0.1</b> mm/h から</span></td><td data-l="強く注意する雨"><span><b>1</b> mm/h から</span></td></tr>
+        <tr><th scope="row">ランニング</th><td data-l="速さの初期値"><span><b>10</b> km/h</span></td><td data-l="雨対策をすすめる雨"><span><b>0.1</b> mm/h から</span></td><td data-l="強く注意する雨"><span><b>1</b> mm/h から</span></td></tr>
+        <tr><th scope="row">自転車</th><td data-l="速さの初期値"><span><b>15</b> km/h</span></td><td data-l="雨対策をすすめる雨"><span><b>0.1</b> mm/h から</span></td><td data-l="強く注意する雨"><span><b>1</b> mm/h から</span></td></tr>
+        <tr><th scope="row">自動車</th><td data-l="速さの初期値"><span>渋滞を反映（上限 <b>60</b> km/h）</span></td><td data-l="雨対策をすすめる雨"><span><b>1</b> mm/h から</span></td><td data-l="強く注意する雨"><span><b>5</b> mm/h から</span></td></tr>
+        <tr><th scope="row">電車</th><td data-l="速さの初期値"><span>駅間 <b>35</b> km/h</span></td><td data-l="雨対策をすすめる雨"><span><b>0.1</b> mm/h から</span></td><td data-l="強く注意する雨"><span><b>1</b> mm/h から</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">電車は、最寄り駅までと降りた駅からの徒歩だけを雨の判定に使います。駅間の時間は直線距離からの概算で、時刻表や乗り換えには対応していません。</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in two">
+    <div>
+      <h2>天気だけ見たいときも</h2>
+      <dl class="facts">
+        <div><dt>この先2時間</dt><dd>何分後に降り始めるか、何分後にやみそうか</dd></div>
+        <div><dt>1時間ごと</dt><dd>明日の終わりまでの天気、気温、降水確率、降水量</dd></div>
+        <div><dt>14日間</dt><dd>あさってから先の毎日の天気と最高・最低気温</dd></div>
+        <div><dt>場所の切り替え</dt><dd>現在地のほか、マイ・ルートの目的地や前に調べた場所</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>予報と地図の出どころ</h2>
+      <dl class="facts">
+        <div><dt>雨と天気の予報</dt><dd><a href="https://developer.apple.com/weatherkit/data-source-attribution/">Apple Weather</a></dd></div>
+        <div><dt>雨雲と60分先までの雨</dt><dd><a href="https://www.jma.go.jp/bosai/nowc/">気象庁 降水ナウキャスト</a>（日本国内）を加工して使用</dd></div>
+        <div><dt>14日間の予報</dt><dd><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）</dd></div>
+        <div><dt>経路</dt><dd><a href="https://www.mapbox.com/about/maps/">© Mapbox</a>、<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></dd></div>
+      </dl>
+      <p class="note">予報は外れることがあります。大雨や台風のときは、気象庁や自治体の情報を優先してください。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band trust">
+  <div class="in">
+    <h2>行き先の記録は、あなたの iPhone の中に</h2>
+    <ul>
+      <li><h3>アカウント登録なし</h3><p>名前もメールアドレスも聞きません。</p></li>
+      <li><h3>広告と解析なし</h3><p>広告や行動分析の仕組みは入れていません。</p></li>
+      <li><h3>履歴は端末に保存</h3><p>マイ・ルートと検索履歴を運営者が受け取ることはありません。</p></li>
+    </ul>
+    <p style="margin-top:28px;max-width:44em">経路と予報を調べるために、位置や目的地を Apple、Mapbox などへ送ります。何をどこへ送るかは、プライバシーポリシーにすべて書いています。</p>
+    <a class="more" href="privacy/">プライバシーポリシーを読む</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span>Ameva　iPhone アプリ（iOS 17 以降）・公開準備中</span><nav aria-label="フッター"><a href="privacy/">プライバシーポリシー</a><a href="privacy/#contact">お問い合わせ</a></nav></div></footer>
+
+<script src="scene.js"></script>
+</body>
+</html>
