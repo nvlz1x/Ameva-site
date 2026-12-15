@@ -130,7 +130,6 @@ footer a { color: inherit; display: inline-flex; align-items: center; min-height
 .policy ul { padding-left: 1.3em; }
 .policy table { margin-top: 18px; }
 .policy td, .policy tbody th { font-size: 15px; line-height: 1.7; }
-.fill { display: inline-block; padding: 0 8px; border: 2px dashed var(--red); border-radius: 6px; }
 
 @media (max-width: 800px) {
   .lead, .pick .in, .app, .two { grid-template-columns: minmax(0, 1fr); }
