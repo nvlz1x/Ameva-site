@@ -1,4 +1,4 @@
-# Ameva-site
+# ameva-site
 
 iPhone アプリ「Ameva」の紹介ページとプライバシーポリシー。ビルド不要の静的サイトで、外部のスクリプトやフォントは読み込まない。
 
@@ -17,7 +17,7 @@ iPhone アプリ「Ameva」の紹介ページとプライバシーポリシー�
 
 ## 公開
 
-GitHub Pages（`main` ブランチの直下）。プッシュすると数分で https://nvlz1x.github.io/Ameva-site/ に反映される。
+GitHub Pages（`main` ブランチの直下）。プッシュすると数分で https://nvlz1x.github.io/ameva-site/ に反映される。
 
 ## 手元で見る
 
